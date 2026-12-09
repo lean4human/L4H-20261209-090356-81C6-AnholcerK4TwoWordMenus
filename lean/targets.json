@@ -24,6 +24,30 @@
           "value": "此问确定最小菜单包含两套还是三套顺序，从而确定在该模型中要对每个估值剖面保证 EFX 分配，设计者至少需要预先准备多少套顺序。"
         }
       },
+      "review": {
+        "boundary_cases": "Empty target bundles impose no deletion condition. Omitted agents and coincident words are allowed. A coincident pair covers exactly the profiles its single underlying word covers.",
+        "correspondence": {
+          "conclusion": "Two fixed words must cover every profile by furnishing at least one complete sincere run with all EFX comparisons satisfied.",
+          "correspondence": "The Lean existential word binders precede the universal profile binder. Each disjunct checks a whole draft. Deleting the observer's least-valued target good leaves the maximum surviving sum, so the paper's defect test equals the quantified deletion inequalities.",
+          "definitions": "Section 2.1 defines positive Borda scores, additive bundle values, sincere picks and the directed EFX defect. Section 6.4 fixes menu timing.",
+          "hypotheses": "Each agent independently ranks all six goods. Every allowed word has six turns on the four labels, and every distinct ordered pair is an arc of K4.",
+          "reviewer": "site-review-p-WNZ_ILP-15KHwSN3IjM9o85iIyl6LbuinBR0P03eA",
+          "scope": "The target covers the first question of Problem 7.4 in arXiv:2612.02800v1 on printed and PDF page 14. The five-cycle spectrum question and the complete-graph finiteness question have separate coordinates there.",
+          "source_statement": "Problem 7.4 first asks whether two words suffice on K4. Its preceding bound and Proposition 6.7 specify six goods and four agents."
+        },
+        "dependencies": "The target uses Mathlib list permutations, index lookup, argmax and deletion, with all draft and EFX definitions local. The proof candidate invokes the fixed TrureTuring result for the definitionally identical claim.",
+        "domains": "Fin 4 labels the agents. Fin 6 labels the goods. Each agent gives a permutation of all goods, and the words are lists of agent labels with length six.",
+        "evidence": {
+          "audit_sha256": "fd6276a7c5cd831e6e022880faed0f62f11ee701f262ea976b635ccc294c2d7a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8e118ce28b61569ce2a5efe9ad9f2dca627295f84ffcc5ae2329c69dffba2fb3"
+        },
+        "nonvacuity": "The unanimous profile is a valid input, and the word 123443 yields bundle values 6, 5, 5 and 5 on that profile. It satisfies every ordered EFX comparison there.",
+        "preparer": "site-publication-125113db4716f6455c316cfb4f19c4fc62f4d644",
+        "reviewer": "site-review-p-WNZ_ILP-15KHwSN3IjM9o85iIyl6LbuinBR0P03eA",
+        "source_sha256": "34a8af02869748f4c2e25eaf8cadf902c361eede7c3454aa963c387b03a17440",
+        "target_digest": "c36b2af57f44c53777810e0c3d401a6113360ce939112aa702ec791fef1cf447"
+      },
       "source": {
         "authors": [
           "Marcin Anholcer",
@@ -37,7 +61,7 @@
         "revision": "125113db4716f6455c316cfb4f19c4fc62f4d644",
         "sha256": "34a8af02869748f4c2e25eaf8cadf902c361eede7c3454aa963c387b03a17440"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c36b2af57f44c53777810e0c3d401a6113360ce939112aa702ec791fef1cf447"
     }
   }
