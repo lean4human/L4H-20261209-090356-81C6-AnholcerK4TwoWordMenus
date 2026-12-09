@@ -9,5 +9,36 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-090356-81C6-AnholcerK4TwoWordMenus",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Can two picking words of length six be fixed in advance so that, for every positive Borda profile of four agents over six goods, sincere picking along at least one of the two words gives an allocation that is EFX on the complete comparison graph $K_4$? The word used for the whole draft may be chosen after seeing the profile.",
+          "title": "Two-word menus for four agents and six goods (Anholcer et al., Problem 7.4)",
+          "value": "The answer determines whether the smallest menu has two or three words and fixes how many orders the designer must prepare to guarantee an EFX draft for every profile in this setting."
+        },
+        "zh": {
+          "statement": "能否预先固定两套长度为六的选取顺序，使得对四名参与者给六件物品的任意正 Borda 估值剖面，至少有一套顺序按真实偏好逐轮选取后，所得分配在完全比较图 $K_4$ 上满足 EFX？可以在看到估值剖面后决定整场选取采用哪套顺序。",
+          "title": "四名参与者与六件物品的双顺序菜单（Anholcer 等，问题 7.4）",
+          "value": "此问确定最小菜单包含两套还是三套顺序，从而确定在该模型中要对每个估值剖面保证 EFX 分配，设计者至少需要预先准备多少套顺序。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Marcin Anholcer",
+          "Maciej Bartkowiak",
+          "Bartłomiej Bosek",
+          "Jarosław Grytczuk"
+        ],
+        "locator": "arXiv:2612.02800v1, §7, Problem 7.4 (Menus), first question, “Do two words suffice for K₄?” on printed and PDF p. 14. See the preceding bound for μ_K₄(6) and Proposition 6.7 on the same page, §6.4 on p. 13, and §2.1 on pp. 3–4.",
+        "path": "README.md",
+        "prior_credit": "Anholcer, Bartkowiak, Bosek, and Grytczuk give the covering menu 123443, 124334, 312442 in Proposition 6.7. For the impossibility of a single six-turn word they cite Theorem 6.7 of their companion paper, arXiv:2611.41596.",
+        "revision": "125113db4716f6455c316cfb4f19c4fc62f4d644",
+        "sha256": "34a8af02869748f4c2e25eaf8cadf902c361eede7c3454aa963c387b03a17440"
+      },
+      "state": "preparing",
+      "target_digest": "c36b2af57f44c53777810e0c3d401a6113360ce939112aa702ec791fef1cf447"
+    }
+  }
 }
