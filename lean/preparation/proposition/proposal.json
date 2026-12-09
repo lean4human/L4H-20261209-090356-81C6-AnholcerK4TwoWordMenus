@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A$ be a set of four agents and $M$ a set of six indivisible goods. In a positive Borda profile $v=(v_i)_{i\\in A}$, each $v_i$ can be any bijection from $M$ to $\\{1,2,3,4,5,6\\}$, independently of the other agents.",
+      "id": "positive-borda-profiles",
+      "lean_fragment": "def AnholcerK4Menu.Profile := Fin 4 → {order : List (Fin 6) // order.Perm (List.finRange 6)}\n\nprivate def AnholcerK4Menu.score (p : AnholcerK4Menu.Profile) (i : Fin 4) (g : Fin 6) : Nat :=\n  6 - (p i).val.idxOf g",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On each turn the named agent takes her highest-scoring remaining good. Write $X_i$ for the bundle assigned to agent $i$ in the resulting allocation.",
+      "id": "sincere-draft",
+      "lean_fragment": "    match remaining.argmax (AnholcerK4Menu.score p i) with\n    | none => []\n    | some g => (i, g) :: AnholcerK4Menu.draft p word (remaining.erase g)\n\nprivate def AnholcerK4Menu.bundle (p : AnholcerK4Menu.Profile)\n    (w : List (Fin 4)) (i : Fin 4) : List (Fin 6) :=\n  (AnholcerK4Menu.draft p w (List.finRange 6)).filterMap fun (j, g) =>\n    if i = j then some g else none",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a bundle $B\\subseteq M$ write $v_i(B)=\\sum_{g\\in B}v_i(g)$.",
+      "id": "additive-values",
+      "lean_fragment": "private def AnholcerK4Menu.value (p : AnholcerK4Menu.Profile)\n    (i : Fin 4) (goods : List (Fin 6)) : Nat :=\n  (goods.map (AnholcerK4Menu.score p i)).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The comparison graph is the complete graph $K_4$. The allocation is envy-free up to any good (EFX) if, for every ordered pair of distinct agents $i,j$ and every $g\\in X_j$,\n$$\nv_i(X_i)\\ge v_i(X_j\\setminus\\{g\\}).\n$$\nWhen $X_j$ is empty, the comparison imposes no condition.",
+      "id": "complete-graph-efx",
+      "lean_fragment": "  ∀ i j : Fin 4, i ≠ j → ∀ g ∈ AnholcerK4Menu.bundle p w j,\n    AnholcerK4Menu.value p i ((AnholcerK4Menu.bundle p w j).erase g) ≤\n      AnholcerK4Menu.value p i (AnholcerK4Menu.bundle p w i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A picking word is a sequence of six labels from $A$. It can repeat labels or omit agents.",
+      "id": "six-turn-words",
+      "lean_fragment": "  ∃ left right : List (Fin 4), left.length = 6 ∧ right.length = 6 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Can two picking words of length six be fixed in advance so that, for every positive Borda profile of four agents over six goods, sincere picking along at least one of the two words gives an allocation that is EFX on the complete comparison graph $K_4$? The word used for the whole draft may be chosen after seeing the profile.",
+      "id": "two-fixed-words-cover-all-profiles",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ left right : List (Fin 4), left.length = 6 ∧ right.length = 6 ∧\n    ∀ p : AnholcerK4Menu.Profile, AnholcerK4Menu.EFX p left ∨ AnholcerK4Menu.EFX p right",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-125113db4716f6455c316cfb4f19c4fc62f4d644",
+  "reading": {
+    "en": {
+      "contribution": "The target asks whether two preselected words suffice to cover every positive Borda profile. The word used for the entire draft may depend on the profile.",
+      "credit": "Marcin Anholcer, Maciej Bartkowiak, Bartłomiej Bosek and Jarosław Grytczuk ask this in Problem 7.4 on page 14 of arXiv:2612.02800v1. TrureTuring contributors later gave the formal refutation AnholcerMenuRefutation.result.",
+      "motivation": "For four agents and six goods, Proposition 6.7 gives a covering menu of three words and cites the companion paper for the impossibility of a single universal word.",
+      "statement": "Can two picking words of length six be fixed in advance so that, for every positive Borda profile of four agents over six goods, sincere picking along at least one of the two words gives an allocation that is EFX on the complete comparison graph $K_4$? The word used for the whole draft may be chosen after seeing the profile.",
+      "title": "Two-word menus for four agents and six goods (Anholcer et al., Problem 7.4)"
+    },
+    "zh": {
+      "contribution": "题目询问两套预先固定的顺序能否覆盖所有正 Borda 估值剖面。观察剖面后可以为整场选取指定其中一套顺序。",
+      "credit": "Marcin Anholcer、Maciej Bartkowiak、Bartłomiej Bosek 与 Jarosław Grytczuk 在 arXiv:2612.02800v1 第 14 页问题 7.4 提出此问。TrureTuring 贡献者随后给出形式化否证 AnholcerMenuRefutation.result。",
+      "motivation": "对四名参与者与六件物品，命题 6.7 给出覆盖所有剖面的三词菜单，并引用同一批作者的伴随论文排除单词菜单。",
+      "statement": "能否预先固定两套长度为六的选取顺序，使得对四名参与者给六件物品的任意正 Borda 估值剖面，至少有一套顺序按真实偏好逐轮选取后，所得分配在完全比较图 $K_4$ 上满足 EFX？可以在看到估值剖面后决定整场选取采用哪套顺序。",
+      "title": "四名参与者与六件物品的双顺序菜单（Anholcer 等，问题 7.4）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-090356-81C6-AnholcerK4TwoWordMenus",
+  "review_scope": {
+    "boundary_cases": "Empty target bundles impose no deletion condition. Omitted agents and coincident words are allowed. A coincident pair covers exactly the profiles its single underlying word covers.",
+    "correspondence": {
+      "conclusion": "Two fixed words must cover every profile by furnishing at least one complete sincere run with all EFX comparisons satisfied.",
+      "correspondence": "The Lean existential word binders precede the universal profile binder. Each disjunct checks a whole draft. Deleting the observer's least-valued target good leaves the maximum surviving sum, so the paper's defect test equals the quantified deletion inequalities.",
+      "definitions": "Section 2.1 defines positive Borda scores, additive bundle values, sincere picks and the directed EFX defect. Section 6.4 fixes menu timing.",
+      "hypotheses": "Each agent independently ranks all six goods. Every allowed word has six turns on the four labels, and every distinct ordered pair is an arc of K4.",
+      "reviewer": "site-review-p-WNZ_ILP-15KHwSN3IjM9o85iIyl6LbuinBR0P03eA",
+      "scope": "The target covers the first question of Problem 7.4 in arXiv:2612.02800v1 on printed and PDF page 14. The five-cycle spectrum question and the complete-graph finiteness question have separate coordinates there.",
+      "source_statement": "Problem 7.4 first asks whether two words suffice on K4. Its preceding bound and Proposition 6.7 specify six goods and four agents."
+    },
+    "dependencies": "The target uses Mathlib list permutations, index lookup, argmax and deletion, with all draft and EFX definitions local. The proof candidate invokes the fixed TrureTuring result for the definitionally identical claim.",
+    "domains": "Fin 4 labels the agents. Fin 6 labels the goods. Each agent gives a permutation of all goods, and the words are lists of agent labels with length six.",
+    "nonvacuity": "The unanimous profile is a valid input, and the word 123443 yields bundle values 6, 5, 5 and 5 on that profile. It satisfies every ordered EFX comparison there.",
+    "preparer": "site-publication-125113db4716f6455c316cfb4f19c4fc62f4d644",
+    "reviewer": "site-review-p-WNZ_ILP-15KHwSN3IjM9o85iIyl6LbuinBR0P03eA",
+    "source_sha256": "34a8af02869748f4c2e25eaf8cadf902c361eede7c3454aa963c387b03a17440",
+    "target_digest": "c36b2af57f44c53777810e0c3d401a6113360ce939112aa702ec791fef1cf447"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Marcin Anholcer",
+      "Maciej Bartkowiak",
+      "Bartłomiej Bosek",
+      "Jarosław Grytczuk"
+    ],
+    "locator": "arXiv:2612.02800v1, §7, Problem 7.4 (Menus), first question, “Do two words suffice for K₄?” on printed and PDF p. 14. See the preceding bound for μ_K₄(6) and Proposition 6.7 on the same page, §6.4 on p. 13, and §2.1 on pp. 3–4.",
+    "path": "README.md",
+    "prior_credit": "Anholcer, Bartkowiak, Bosek, and Grytczuk give the covering menu 123443, 124334, 312442 in Proposition 6.7. For the impossibility of a single six-turn word they cite Theorem 6.7 of their companion paper, arXiv:2611.41596.",
+    "revision": "125113db4716f6455c316cfb4f19c4fc62f4d644",
+    "sha256": "34a8af02869748f4c2e25eaf8cadf902c361eede7c3454aa963c387b03a17440"
+  },
+  "source_digest": "34a8af02869748f4c2e25eaf8cadf902c361eede7c3454aa963c387b03a17440",
+  "sources": {
+    "README.md": {
+      "sha256": "34a8af02869748f4c2e25eaf8cadf902c361eede7c3454aa963c387b03a17440"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.List.MinMax\nimport Mathlib.Logic.Equiv.Basic\n\n/-- Each agent ranks the six goods from highest to lowest score. -/\ndef AnholcerK4Menu.Profile := Fin 4 → {order : List (Fin 6) // order.Perm (List.finRange 6)}\n\nprivate def AnholcerK4Menu.score (p : AnholcerK4Menu.Profile) (i : Fin 4) (g : Fin 6) : Nat :=\n  6 - (p i).val.idxOf g\n\n/-- Each turn assigns the called agent her highest-scoring remaining good. -/\ndef AnholcerK4Menu.draft (p : AnholcerK4Menu.Profile) :\n    List (Fin 4) → List (Fin 6) → List (Fin 4 × Fin 6)\n  | [], _ => []\n  | i :: word, remaining =>\n    match remaining.argmax (AnholcerK4Menu.score p i) with\n    | none => []\n    | some g => (i, g) :: AnholcerK4Menu.draft p word (remaining.erase g)\n\nprivate def AnholcerK4Menu.bundle (p : AnholcerK4Menu.Profile)\n    (w : List (Fin 4)) (i : Fin 4) : List (Fin 6) :=\n  (AnholcerK4Menu.draft p w (List.finRange 6)).filterMap fun (j, g) =>\n    if i = j then some g else none\n\nprivate def AnholcerK4Menu.value (p : AnholcerK4Menu.Profile)\n    (i : Fin 4) (goods : List (Fin 6)) : Nat :=\n  (goods.map (AnholcerK4Menu.score p i)).sum\n\n/-- Both directions of every edge of the complete graph satisfy EFX. -/\ndef AnholcerK4Menu.EFX (p : AnholcerK4Menu.Profile) (w : List (Fin 4)) : Prop :=\n  ∀ i j : Fin 4, i ≠ j → ∀ g ∈ AnholcerK4Menu.bundle p w j,\n    AnholcerK4Menu.value p i ((AnholcerK4Menu.bundle p w j).erase g) ≤\n      AnholcerK4Menu.value p i (AnholcerK4Menu.bundle p w i)\n\n/-- The positive assertion in the first question of Anholcer et al., Problem 7.4. -/\ndef wishpool_target_prop : Prop :=\n  ∃ left right : List (Fin 4), left.length = 6 ∧ right.length = 6 ∧\n    ∀ p : AnholcerK4Menu.Profile, AnholcerK4Menu.EFX p left ∨ AnholcerK4Menu.EFX p right\n",
+    "state": "preparing",
+    "target_digest": "c36b2af57f44c53777810e0c3d401a6113360ce939112aa702ec791fef1cf447"
+  },
+  "target_id": "proposition"
+}

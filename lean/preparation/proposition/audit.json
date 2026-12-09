@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Identical rankings across agents are permitted. Within one ranking every score is positive and no two goods tie.",
+      "clause": "positive-borda-profiles",
+      "conclusion": "Each ranking yields a bijection onto scores one through six, and ordering any such bijection by decreasing score reconstructs the ranking.",
+      "definitions": "A permutation of List.finRange 6 lists each good exactly once. Its index r becomes the natural score 6 minus r.",
+      "dependencies": "The encoding uses finite labels and Mathlib's list permutation and lookup operations. The index formula determines all item scores.",
+      "hypotheses": "The permutation witness ensures that every good occurs exactly once with index between zero and five.",
+      "nonvacuity": "All four agents can rank goods in the order List.finRange 6, with each permutation witness given by reflexivity.",
+      "quantifiers": "For each of four agents the profile chooses a ranking independently. The target ranges over every such function.",
+      "scope_and_credit": "The authors define the positive Borda profile in section 2.1 on page 3. Proposition 6.7 on page 14 fixes the sizes at four and six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Six successful selections exhaust the six goods at the end of the word. An uncalled agent receives an empty bundle.",
+      "clause": "sincere-draft",
+      "conclusion": "The assignments form the allocation used in every comparison. Filtering the recorded assignments by their owner yields exactly each agent's bundle.",
+      "definitions": "Argmax uses the called agent's scores. The recursion records that agent and the selected good, erases the good and continues.",
+      "dependencies": "The list argmax and erase operations implement one sincere turn, and filterMap collects the selected goods for each agent.",
+      "hypotheses": "The starting list contains all goods once. Strict positive Borda scores give a unique maximum among the remaining goods at each turn.",
+      "nonvacuity": "In the unanimous profile the draft takes the goods in the common ranking order and assigns them to the successive word labels.",
+      "quantifiers": "For the given profile and word the recursion follows each letter in order from the initial list of all goods.",
+      "scope_and_credit": "Section 2.1 on pages 3 and 4 defines the sincere pick and identifies a good by its turn. Fixed good labels in Lean give the same allocation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty bundle has value zero. A singleton has the corresponding good's score and has value zero after deletion.",
+      "clause": "additive-values",
+      "conclusion": "The sum agrees with the additive valuation of the corresponding set of goods in the frozen manuscript and paper.",
+      "definitions": "The value function maps the observer's score over the bundle and sums the resulting natural numbers.",
+      "dependencies": "The local value function composes the score function with List.map and List.sum on the lists produced by the draft.",
+      "hypotheses": "The draft removes each selected good. The resulting bundle lists and their single deletions represent sets without duplicates.",
+      "nonvacuity": "If the observer ranks two goods first and second, their two-good bundle has additive value eleven to that observer.",
+      "quantifiers": "For every evaluating agent and bundle the sum uses that same agent's score for every good in the bundle.",
+      "scope_and_credit": "Additivity is explicit in section 2.1 on page 3. The same valuation is used for both bundles in the directed defect on page 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty target bundle has no good to remove and imposes no test. For a singleton the surviving value is zero.",
+      "clause": "complete-graph-efx",
+      "conclusion": "The surviving target value is at most the own value. Its maximum over deletions occurs when a good least valuable to observer i is erased, yielding the paper's nonpositive defect condition.",
+      "definitions": "In each test observer i evaluates both her own bundle and agent j's bundle with the designated good erased.",
+      "dependencies": "The comparisons use the draft bundles, erase and additive valuation. Distinctness of finite labels supplies exactly the ordered arcs of K4.",
+      "hypotheses": "Complete adjacency includes both orientations of each edge. A deletion is tested for each member of the target bundle.",
+      "nonvacuity": "With a common ranking and word 123443, the bundles have scores six, five, four plus one and three plus two. Every surviving target value is at most four.",
+      "quantifiers": "For each fixed profile and draft, every ordered pair of distinct agents and every good in the target bundle are tested.",
+      "scope_and_credit": "Section 2.1 on page 4 gives the directed defect and the empty-target convention. Proposition 6.7 specializes the comparison graph to K4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Labels may repeat and a list may omit an agent. The full EFX condition determines whether any such list passes on a given profile.",
+      "clause": "six-turn-words",
+      "conclusion": "The two inputs can represent every permitted pair of picking orders for six goods in the paper's model.",
+      "definitions": "A word is a list of elements of Fin 4, and the separate length conjuncts require six selections in each draft.",
+      "dependencies": "The finite label type and List.length supply the word domain. The draft consumes the same list in turn order.",
+      "hypotheses": "Every list entry is an agent label. The only constraint on the list itself is that its length be six.",
+      "nonvacuity": "The list representing 123443 meets the length condition and can serve as either of the two candidate words.",
+      "quantifiers": "Each of the two existential list variables ranges over all six-letter words on the same four labels.",
+      "scope_and_credit": "Section 2.1 on page 3 defines length-m words. Proposition 6.7 and the bound before the first question of Problem 7.4 set m to six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Coincident words represent a singleton menu. Proposition 6.7 excludes a universal singleton, so allowing coincidence preserves the two-word question.",
+      "clause": "two-fixed-words-cover-all-profiles",
+      "conclusion": "The target asserts that a pair covers every profile. Its negation says every candidate pair has a common failing profile.",
+      "definitions": "A covering menu is represented by its two words. Coverage requires at least one of the resulting sincere allocations to satisfy EFX for each profile.",
+      "dependencies": "The proposition applies the same local EFX predicate to both words. The pinned upstream claim unfolds to these same definitions and quantifiers.",
+      "hypotheses": "Both words have length six and share the same agent set. The universally quantified profiles supply strict positive Borda scores on the same goods.",
+      "nonvacuity": "Candidate pairs exist and profiles include the unanimous ranking, on which some words pass and others fail. The target requires simultaneous coverage of all profiles by the fixed pair.",
+      "quantifiers": "The existential pair precedes the universal profile. The disjunction for that profile chooses a whole draft, with all EFX conditions inside each branch.",
+      "scope_and_credit": "Section 6.4 on page 13 fixes the menu before profile observation. The four authors ask the first question of Problem 7.4 on page 14. TrureTuring later refutes its affirmative assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8e118ce28b61569ce2a5efe9ad9f2dca627295f84ffcc5ae2329c69dffba2fb3",
+  "repository": "lean4human/L4H-20261209-090356-81C6-AnholcerK4TwoWordMenus",
+  "reviewer_operation": "site-review-p-WNZ_ILP-15KHwSN3IjM9o85iIyl6LbuinBR0P03eA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Lean target preserve the complete first question of Problem 7.4 at the stated parameters. The clauses account for the four independent strict rankings, the six goods, additive values, the sincere full draft, the unrestricted six-turn words, every directed EFX comparison and the order in which the menu and profile are chosen. Checking every single deletion is equivalent to the maximum surviving value test in section 2.1. The source asks an open question and the target registers its affirmative assertion. The later TrureTuring declaration supplies the negation.",
+  "source_digest": "34a8af02869748f4c2e25eaf8cadf902c361eede7c3454aa963c387b03a17440",
+  "target_id": "proposition"
+}
